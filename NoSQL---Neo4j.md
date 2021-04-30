@@ -24,6 +24,124 @@ la arquitectura garantiza que un cliente que haya efectuado determinadas operaci
 1. **Nodos**, que representan entidades con un concepto de identidad único.
 1. **Relaciones**, que representan conexiones o interacciones entre los diferentes nodos.
 
+![](https://github.com/PlataformasWeb-P-AA2021/consulta1bim-erickgjs99/blob/main/images/img1.png)
+
+## Lenguaje de consulta y manipulación de datos
+
+**Cypher** es el lenguaje desarrollado por Neo4j para la creación de bases de datos, así como para realizar operaciones de inserción, modificado, borrado y consulta de los datos. 
+
+*  Es un lenguaje declarativo, inspirado en SQL. 
+*  Orientado a la descripción de patrones en grafos.
+
+### Crear un nodo
+La operación _CREATE_ permite crear nuevos nodos.
+
+`CREATE(LaroNodo:persona {nombre: ‘Laro’, anio_nac: 1988})`
+
+**Donde:**
+* _CREATE. -_ Operación para crear nodos
+* _LaroNodo. -_ Variable temporal en la que se almacena el nodo. Puede servir para seguir trabajando con él en la creación de relaciones (ver siguiente trasparencia).
+* _Persona. -_ Etiqueta
+* _‘Laro’. –_ Propiedades
+
+### Eliminar un nodo
+El operador DELETE puede usarse para eliminar nodos. La siguiente instrucción elimina los nodos con etiqueta persona con nombre Laro
+
+`MATCH (p:persona) WHERE p.nombre=‘Laro’ DELETE p`
+
+**¡PELIGRO!** Para eliminar un nodo, es necesario eliminar antes sus relaciones. Éstas pueden eliminarse también con el operador DELETE.
+
+
+### Crear relaciones con CREATE y MATCH
+La operación CREATE permite también crear relaciones entre nodos.
+![](https://github.com/PlataformasWeb-P-AA2021/consulta1bim-erickgjs99/blob/main/images/img2.png)
+
+### Consultas con el operador MATCH
+El operador MATCH permite hacer consultas con condiciones sobre los datos de los nodos y sus relaciones.
+
+`MATCH (p:persona) RETURN p`
+
+**Donde:**
+
+
+* _MATCH. -_ Operación MATCH
+* _p. -_ Variable en la que se almacenan los datos que se van a retornar
+* _Persona. -_ Etiqueta
+* _RETURN. -_ Operación de retorno de resultados
+
+En esta consulta devolvería todos los nodos etiquetados como “persona”.
+
+
+`MATCH (p) RETURN p`
+
+La consulta devolverá los datos de todos los nodos de la base de datos ya que no indica que los nodos pertenezcan a una etiqueta. 
+
+### Condicionales en el WHERE
+
+`MATCH (p:persona) WHERE p.nombre=‘Laro’ RETURN p.nombre, p.anio_nac`
+
+la operación MATCH en Cypher tiene una cláusula WHERE para expresar condiciones, en este ejemplo de consulta se nos devolverá aquellas personas con nombre “Laro”.
+
+* **OR**
+Consultar personas que se llamen Laro o hayan nacido posteriormente al año 1992
+
+`MATCH (p:persona) WHERE p.nombre=‘Laro’ OR p.anio_nac>1992 RETURN p`
+
+* **AND**
+Consultar personas que se llamen Laro y además hayan nacido posteriormente al año 1992
+
+`MATCH (p:persona) WHERE p.nombre=‘Laro’ AND p.anio_nac>1992 RETURN p`
+
+* **XOR**
+Consultar personas que se llamen Laro o hayan nacido posteriormente al año 1992, sin retornar aquellas que cumplan simultáneamente ambas condiciones
+`MATCH (p:persona) WHERE p.nombre=‘Laro’ XOR p.anio_nac>1992 RETURN p`
+
+### Operadores
+
+* **ORDER BY** 
+
+Ordena de forma ascendente (ASC) o descendente (DESC) los resultados
+
+`MATCH (p:persona) RETURN p ORDER BY p.nombre ASC, p.anio_nac DESC`
+
+
+* **LIMIT** 
+
+Limita el número de nodos retornados
+
+`MATCH (p:persona) RETURN p LIMIT 1`
+
+* **DISTINCT**
+
+Si un resultado se repite, sólo lo devuelve una vez
+
+`MATCH (p:persona) RETURN DISTINCT p`
+
+* **COUNT**
+
+Si un resultado cumple con la condición, que lo cuente.
+
+`MATCH (p:persona) WHERE p.anio_nac>1980 RETURN count(*)`
+
+## Ventajas
+* Modelo muy natural para representar datos conectados. Directamente leíble y fácil de interrogar
+* Implementa consultas referidas a la estructura en grafo (recorridos, adyacencia, etc.), gracias al uso de algoritmos basados en grafos (A*, Dijsktra, etc.).
+* No O/R mismatch – mapeo simple del grafo a lenguajes orientados a objetos como Ruby, Java, C#, phyton.
+* Es altamente disponible (HA) y tolerante a la partición (AP), lo que puede hacer que devuelva datos fuera de sync
+
+## Desventajas
+
+* El modelo de datos no está estandarizado à dificultad de cambio de gestor. 
+* Cypher no es un lenguaje estandarizado. 
+* Falta de herramientas para ETL, modelado, … 
+* Replicación de grafos completos, no de subgrafos (sharding).
+
+## Bibliografía
+Zorrilla, M & García, D. (2017). Gestores NoSQL – Neo4j. Obtenido de https://github.com/PlataformasWebPAA2021/consulta1bimerickgjs99/blob/main/REA/NoSQL_Tema2_Neo4j.pdf
+
+
+
+
 
 
 
